@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Notes UI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Hidden checkbox to toggle popup modal without JS -->
+    <input type="checkbox" id="modal-toggle" hidden />
+
+    <div class="app-wrapper">
+      <!-- Left Toolbar -->
+      <aside class="left-toolbar">
+        <label for="modal-toggle" class="toolbar-btn add-btn" title="Add Note">
+          &#43;
+        </label>
+        <button class="toolbar-btn nav-btn" title="Previous">&#8593;</button>
+        <button class="toolbar-btn nav-btn" title="Next">&#8595;</button>
+      </aside>
+
+      <!-- Main Card -->
+      <main class="main-card">
+        <div class="card-header">
+          <img
+            src="https://i.pravatar.cc/150?img=47"
+            alt="Profile"
+            class="profile-img"
+          />
+        </div>
+
+        <h1 class="user-name">Eleanor Pena</h1>
+
+        <div class="info-grid">
+          <div class="info-column">
+            <span class="info-label">Home Town</span>
+            <span class="info-value">Seattle</span>
+          </div>
+          <div class="info-column">
+            <span class="info-label">Category</span>
+            <span class="info-value">Personal Work</span>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-primary">Open Note</button>
+          <button class="btn btn-secondary">Edit</button>
+        </div>
+      </main>
+
+      <!-- Right Color Selector -->
+      <aside class="right-toolbar">
+        <button class="color-dot" style="--dot-color: #1a1a1a"></button>
+        <button class="color-dot" style="--dot-color: #9b59b6"></button>
+        <button class="color-dot" style="--dot-color: #ff9f43"></button>
+        <button class="color-dot" style="--dot-color: #00bcd4"></button>
+      </aside>
+    </div>
+
+    <!-- Modal Overlay & Form -->
+    <div class="modal-overlay">
+      <div class="modal-container">
+        <h2 class="modal-heading">New Note</h2>
+
+        <form class="modal-form" onsubmit="event.preventDefault()">
+          <input
+            type="url"
+            class="modal-input"
+            placeholder="Profile Image URL"
+          />
+          <input type="text" class="modal-input" placeholder="Full Name" />
+          <input type="text" class="modal-input" placeholder="Home Town" />
+          <textarea
+            class="modal-input textarea"
+            placeholder="Purpose / Description"
+            rows="3"
+          ></textarea>
+
+          <div class="category-section">
+            <input
+              type="radio"
+              name="category"
+              id="cat-personal"
+              hidden
+              checked
+              value="Personal"
+            />
+            <label for="cat-personal" class="category-pill">Personal</label>
+
+            <input
+              type="radio"
+              name="category"
+              id="cat-work"
+              hidden
+              value="Work"
+            />
+            <label for="cat-work" class="category-pill">Work</label>
+
+            <input
+              type="radio"
+              name="category"
+              id="cat-study"
+              hidden
+              value="Study"
+            />
+            <label for="cat-study" class="category-pill">Study</label>
+
+            <input
+              type="radio"
+              name="category"
+              id="cat-important"
+              hidden
+              value="Important"
+            />
+            <label for="cat-important" class="category-pill">Important</label>
+
+            <input
+              type="radio"
+              name="category"
+              id="cat-urgent"
+              hidden
+              value="Urgent"
+            />
+            <label for="cat-urgent" class="category-pill">Urgent</label>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-save">Save Note</button>
+            <label for="modal-toggle" class="btn btn-close">Close</label>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="/script.js"></script>
+  </body>
+</html>
